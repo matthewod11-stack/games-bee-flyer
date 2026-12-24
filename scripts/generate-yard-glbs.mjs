@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import {
   BoxGeometry,
+  PlaneGeometry,
   ConeGeometry,
   CylinderGeometry,
   DoubleSide,
@@ -32,7 +33,7 @@ const materials = {
   leafB: new MeshStandardMaterial({ color: '#6b8f4a', roughness: 0.94 }),
   stem: new MeshStandardMaterial({ color: '#4f7d3e', roughness: 0.84 }),
   poppy: new MeshStandardMaterial({
-    color: '#f0a436',
+    color: '#ff7812',
     emissive: '#a95d12',
     emissiveIntensity: 0.08,
     roughness: 0.62,
@@ -78,51 +79,38 @@ function mesh(name, geometry, material, { position = [0, 0, 0], rotation = [0, 0
   return item
 }
 
-function petal(name, material, angle, radius, scale = [0.2, 0.035, 0.34]) {
-  return mesh(name, new SphereGeometry(1, 12, 8), material, {
-    position: [Math.cos(angle) * radius, 0.45, Math.sin(angle) * radius],
-    rotation: [0.18, -angle, 0],
-    scale,
-  })
-}
-
-function flowerCluster(rootName, material, count, radius, height = 0.48) {
-  const root = new Group()
-  root.name = rootName
-  root.add(
-    mesh(`${rootName}_Stem`, new CylinderGeometry(0.025, 0.04, 0.9, 8), materials.stem, {
-      position: [0, 0.22, 0],
-    }),
-  )
-  root.add(
-    mesh(`${rootName}_LeafA`, new SphereGeometry(1, 10, 6), materials.leafA, {
-      position: [-0.14, 0.18, 0.08],
-      scale: [0.22, 0.035, 0.1],
-      rotation: [0.2, 0, -0.45],
-    }),
-  )
-  root.add(
-    mesh(`${rootName}_LeafB`, new SphereGeometry(1, 10, 6), materials.leafB, {
-      position: [0.14, 0.24, -0.04],
-      scale: [0.2, 0.035, 0.09],
-      rotation: [0.18, 0, 0.45],
-    }),
-  )
-  for (let i = 0; i < count; i += 1) {
-    root.add(petal(`${rootName}_Petal_${i + 1}`, material, (Math.PI * 2 * i) / count, radius))
-  }
-  root.add(
-    mesh(`${rootName}_Center`, new SphereGeometry(0.08, 10, 8), materials.soil, {
-      position: [0, height, 0],
-      scale: [1, 0.72, 1],
-    }),
-  )
-  return root
-}
-
 function buildPoppy() {
-  const root = flowerCluster('Yard_Flower_CaliforniaPoppy_Root', materials.poppy, 5, 0.18, 0.48)
-  root.scale.set(1.35, 1.35, 1.35)
+  const root = new Group()
+  root.name = 'Yard_Flower_CaliforniaPoppy_Root'
+  root.add(mesh('Poppy_Stem', new CylinderGeometry(0.024, 0.04, 0.68, 9), materials.stem, {
+    position: [0, 0.08, 0],
+  }))
+  // Broad overlapping petals, curled at the edges and gently fluted at the lip.
+  const petal = new PlaneGeometry(1, 1, 12, 8)
+  const points = petal.attributes.position
+  for (let i = 0; i < points.count; i++) {
+    const t = points.getY(i) + 0.5
+    const u = points.getX(i) * 2
+    const width = 0.04 + Math.sin(t * 2.05) * 0.42
+    const lip = t ** 3 * (0.025 * Math.sin(u * 10) + 0.09 * u ** 2)
+    points.setXYZ(i, u * width, 0.4 + 0.24 * t ** 1.5 + lip, 0.06 + t * (0.58 - 0.17 * u ** 2))
+  }
+  petal.computeVertexNormals()
+  for (let i = 0; i < 5; i++) {
+    root.add(mesh('Poppy_Petal_' + i, petal, materials.poppy, {
+      rotation: [0, i * Math.PI * 0.4, 0.12],
+    }))
+  }
+  const gold = new MeshStandardMaterial({ color: '#ffc228', roughness: 0.9 })
+  const stamen = new SphereGeometry(1, 7, 5)
+  for (let i = 0; i < 18; i++) {
+    const a = i * 2.4
+    const r = 0.035 * Math.sqrt(i)
+    root.add(mesh('Poppy_Stamen_' + i, stamen, gold, {
+      position: [Math.cos(a) * r, 0.48, Math.sin(a) * r],
+      scale: [0.029, 0.08 + 0.035 * Math.sin(a), 0.029],
+    }))
+  }
   return root
 }
 

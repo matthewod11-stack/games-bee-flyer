@@ -4,6 +4,21 @@ Newest session first.
 
 ---
 
+## Dec 24, 2026 | First Light
+
+First Light is now the default course in development and production. The regular build includes the approved garden export and baked light. The old course remains a physics test fixture. This change supersedes the earlier split between a local build and a public build. Keep authoring files and personal reference material out of Git.
+
+- Launch from the hive and follow the pollen. A close camera shows the bee beside the first flower. Four pollinations earn 700 points. Continue exploring after the last delivery.
+- Use relative asset URLs and serve the contents of `dist/` at a directory URL ending in a slash. `npm run test:production` checks the production build under `/bee-flyer/`.
+- The import script removes embedded export metadata. All 12 textures inside the model and seven standalone images matched the original decoded pixels. See the [asset notes](docs/assets/first-light.md).
+- Passed type checking, 158 unit tests, 16 asset entries, five development browser tests and five production Chrome tests. The production keyboard and simulated standard gamepad runs reached the first score in about 3.5 seconds. Physical gamepad feel remains unverified. The static lighting, simplified collision shapes and distant tree cutouts remain approximations. The bundle still triggers Vite's chunk size warning.
+
+## Dec 19 to 20, 2026 | Flight and rendering
+
+The worker has articulated wings, a soft silhouette and a warmer expression. It starts inside the hive and transitions to a short chase view. Slower frames use bounded simulation steps. The arrival camera adjusts to narrow screens and reduced motion disables the focus pass. The garden export batches repeated plants and stores ambient shading on the mesh. Preserve named materials during compression to keep the individual shaders working.
+
+---
+
 ## Session: 2026-06-16 15:04
 
 ### Completed

@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { BEE_MAX_SPEED } from './constants'
 import { headingForward, insideAabb, wrapAngleRadians } from './math'
-import { createInitialGameState, setPaused, updateGame } from './simulation'
+import { createInitialGameState as createGame, setPaused, updateGame } from './simulation'
+import { backyardLevel } from './level'
 import type { GameUpdateInput, InputActions } from './types'
+
+// Retain the original course as a fixed fixture for legacy physics and collision tests.
+const createInitialGameState = () => createGame(backyardLevel)
 
 const idleActions: InputActions = {
   move: { x: 0, y: 0 },
@@ -136,7 +140,7 @@ describe('game simulation', () => {
     expect(started.bee.assistedHover).toBe(false)
   })
 
-  it('hovers in place without trigger input after assisted hover has ended', () => {
+  it('cushions a descent when the trigger is released', () => {
     const state = {
       ...createInitialGameState(),
       flow: 'playing' as const,
@@ -150,7 +154,8 @@ describe('game simulation', () => {
 
     const next = updateGame(state, input({}, 0.5))
 
-    expect(next.bee.position.y).toBeCloseTo(state.bee.position.y)
+    expect(next.bee.position.y).toBeGreaterThan(state.bee.position.y - 0.05)
+    expect(next.bee.position.y).toBeLessThan(state.bee.position.y)
     expect(Math.abs(next.bee.velocity.y)).toBeLessThan(Math.abs(state.bee.velocity.y))
   })
 
@@ -570,4 +575,79 @@ describe('game simulation', () => {
     expect(reset.level.pollen[0].collected).toBe(false)
     expect(changed.level.pollen[0].collected).toBe(true)
   })
+})
+
+describe('first flight', () => {
+  it.each([20, 30, 60, 120])('lets the player release on pickup and hover at %i fps', (fps) => {
+    const dt = 1 / fps
+    const forward = input({ move: { x: 0, y: 1 } }, dt)
+    for (const reaction of [0, 0.15, 0.3, 0.6, 0.85]) {
+      let state = createInitialGameState()
+      state.flow = 'playing'
+      for (let frame = 0; frame < fps * 2 && !state.bee.carriedPollen; frame++) {
+        state = updateGame(state, forward)
+      }
+      expect(state.bee.carriedPollen).toBe(1)
+      for (let frame = 0; frame < Math.round(reaction * fps); frame++) state = updateGame(state, forward)
+      expect(state.score).toBe(0)
+      for (let frame = 0; frame < fps * 1.5; frame++) state = updateGame(state, input({}, dt))
+      expect(state.level.flowers.find((flower) => flower.id === 'flower-poppy')?.completed).toBe(true)
+      expect(state.score).toBe(100)
+      expect(state.bee.carriedPollen).toBe(0)
+    }
+  })
+
+  it('renews an exhausted supply when flowers still need pollen', () => {
+    const state = createInitialGameState()
+    state.flow = 'playing'
+    state.level.pollen.forEach((pollen) => {
+      pollen.collected = true
+    })
+    const next = updateGame(state, input())
+    expect(next.level.pollen.every((pollen) => !pollen.collected)).toBe(true)
+    expect(state.level.pollen.every((pollen) => pollen.collected)).toBe(true)
+    state.level.flowers.forEach((flower) => {
+      flower.completed = true
+    })
+    expect(updateGame(state, input())).toBe(state)
+  })
+})
+
+describe('flight response', () => {
+  it.each([20, 30, 60, 120])('brakes to a repeatable hover at %i Hz', (hz) => {
+    let state = createInitialGameState()
+    state.flow = 'playing'
+    state.bee.velocity = { x: 0, y: 3.8, z: -8 }
+    const start = state.bee.position
+    state = updateGame(state, input({}, 1 / hz))
+    expect(state.bee.velocity.y).toBeGreaterThan(0)
+    for (let i = 1; i < hz; i++) state = updateGame(state, input({}, 1 / hz))
+    expect(start.z - state.bee.position.z).toBeCloseTo(0.67, 2)
+    expect(state.bee.position.y - start.y).toBeCloseTo(0.19, 2)
+    expect(horizontalSpeed(state)).toBeLessThan(0.001)
+  })
+
+  it('slows into a later flower with pollen and lets the player fly away', () => {
+    const state = createInitialGameState()
+    state.flow = 'playing'
+    state.score = 100
+    const target = state.level.flowers[3].position
+    state.bee.position = { ...target, z: target.z + 2 }
+    state.bee.carriedPollen = 1
+    const forward = input({ move: { x: 0, y: 1 } }, 0.05)
+    const approach = updateGame(state, forward)
+    state.bee.heading = Math.PI
+    const leaving = updateGame(state, forward)
+    expect(horizontalSpeed(approach)).toBeLessThan(horizontalSpeed(leaving) * 0.6)
+    expect(approach.bee.heading).toBe(0)
+  })
+})
+
+it.each([20, 30, 60, 120])('makes a half-second full turn settle consistently at %i Hz', (hz) => {
+  let state = createInitialGameState()
+  state.flow = 'playing'
+  for (let i = 0; i < hz / 2; i++) state = updateGame(state, input({ move: { x: 1, y: 0 } }, 1 / hz))
+  for (let i = 0; i < hz; i++) state = updateGame(state, input({}, 1 / hz))
+  expect((state.bee.heading * 180) / Math.PI).toBeCloseTo(97, 1)
+  expect(state.bee.turnRate).toBe(0)
 })

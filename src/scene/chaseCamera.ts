@@ -2,9 +2,9 @@ import { clamp } from '../game/math'
 import type { BeeState, Vec3 } from '../game/types'
 
 const BASE_DISTANCE = 5.8
-const BASE_HEIGHT = 1.85
+const BASE_HEIGHT = 2.35
 const LOOK_AHEAD = 3.2
-const LOOK_HEIGHT = 0.45
+const LOOK_HEIGHT = 0.05
 const MIN_CAMERA_SENSITIVITY = 0.5
 const MAX_CAMERA_SENSITIVITY = 1.5
 const MIN_FOLLOW_RATE = 4.2

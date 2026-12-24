@@ -4,6 +4,7 @@ import type { GameState } from './game/types'
 import { useInput } from './input/useInput'
 import { GameCanvas } from './scene/GameCanvas'
 import { ControllerSetup } from './ui/ControllerSetup'
+import { useFlightSound } from './scene/useFlightSound'
 import { Hud } from './ui/Hud'
 import { type GameOptions, OptionsMenu, PauseMenu, StartMenu } from './ui/Menus'
 
@@ -37,10 +38,10 @@ export function App() {
   const [gameState, setGameState] = useState<GameState>(() => createInitialGameState())
   const [menu, setMenu] = useState<MenuState>('start')
   const [options, setOptions] = useState<GameOptions>(defaultOptions)
+  useFlightSound(gameState, options.volume)
   const gameStateRef = useRef<GameState>(gameState)
   const menuRef = useRef<MenuState>('start')
   const previousMenuRef = useRef<MenuState>('start')
-  const scenePausePulseRef = useRef(false)
   const menuMoveYRef = useRef(0)
 
   const setMenuState = useCallback((nextMenu: MenuState) => {
@@ -58,14 +59,12 @@ export function App() {
 
   const beginGame = useCallback(() => {
     const next = startGame(createInitialGameState())
-    scenePausePulseRef.current = false
     setGameStateRef(next)
     previousMenuRef.current = 'playing'
     setMenuState('playing')
   }, [setGameStateRef, setMenuState])
 
   const resumeGame = useCallback(() => {
-    scenePausePulseRef.current = false
     setGameStateRef((current) => ({ ...current, flow: 'playing' }))
     previousMenuRef.current = 'playing'
     setMenuState('playing')
@@ -92,11 +91,6 @@ export function App() {
   }, [setMenuState])
 
   const handlePauseAction = useCallback(() => {
-    if (scenePausePulseRef.current) {
-      scenePausePulseRef.current = false
-      return
-    }
-
     const currentMenu = menuRef.current
 
     if (currentMenu === 'playing') {
@@ -111,19 +105,19 @@ export function App() {
 
   const handleSceneStateChange = useCallback(
     (next: GameState) => {
+      // A render already in flight can publish after Pause has taken effect.
+      if (next.flow === 'playing' && previousMenuRef.current === 'paused') return
       const previous = gameStateRef.current
       gameStateRef.current = next
       setGameState(next)
 
       if (next.flow === 'start') {
-        scenePausePulseRef.current = false
         previousMenuRef.current = 'start'
         setMenuState('start')
         return
       }
 
       if (next.flow === 'playing') {
-        scenePausePulseRef.current = false
         previousMenuRef.current = 'playing'
         setMenuState('playing')
         return
@@ -134,7 +128,6 @@ export function App() {
           return
         }
 
-        scenePausePulseRef.current = previous.flow === 'playing'
         previousMenuRef.current = 'paused'
         setMenuState('paused')
       }
@@ -232,6 +225,8 @@ export function App() {
 
       if (event.code === 'Escape') {
         event.preventDefault()
+        event.stopPropagation()
+        if (event.repeat) return
         if (menuRef.current === 'controller-setup' || menuRef.current === 'options') {
           handleBackAction()
         } else {
@@ -255,8 +250,6 @@ export function App() {
 
       if (actions.pause) {
         handlePauseAction()
-      } else {
-        scenePausePulseRef.current = false
       }
 
       if (actions.back) {
@@ -288,7 +281,11 @@ export function App() {
 
   return (
     <main className="app-shell" aria-label="Bee Flyer">
-      <section className="game-stage" aria-label="Bee Flyer game stage" onKeyDown={handleStageKeyDown}>
+      <section
+        className={gameState.level.flight ? 'game-stage first-light' : 'game-stage'}
+        aria-label="Bee Flyer game stage"
+        onKeyDown={handleStageKeyDown}
+      >
         <GameCanvas
           state={gameState}
           actionsRef={input.actionsRef}
@@ -303,7 +300,12 @@ export function App() {
         {menu !== 'playing' ? (
           <div className="menu-layer">
             {menu === 'start' ? (
-              <StartMenu onStart={beginGame} onControllerSetup={openControllerSetup} onOptions={openOptions} />
+              <StartMenu
+                launch={!!gameState.level.flight}
+                onStart={beginGame}
+                onControllerSetup={openControllerSetup}
+                onOptions={openOptions}
+              />
             ) : null}
             {menu === 'paused' ? (
               <PauseMenu
@@ -313,7 +315,9 @@ export function App() {
                 onOptions={openOptions}
               />
             ) : null}
-            {menu === 'controller-setup' ? <ControllerSetup controller={input.controller} onBack={closeSubmenu} /> : null}
+            {menu === 'controller-setup' ? (
+              <ControllerSetup controller={input.controller} onBack={closeSubmenu} />
+            ) : null}
             {menu === 'options' ? (
               <OptionsMenu options={options} onOptionsChange={setOptions} onBack={closeSubmenu} />
             ) : null}
