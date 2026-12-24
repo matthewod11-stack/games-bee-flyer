@@ -30,14 +30,14 @@ Run `npm run build` after `npm ci`. Serve the entire `dist/` directory at the si
 
 ## Controls
 
-- Left stick or `WASD` / arrows: thrust, reverse and turn
+- Left stick, D-pad or `WASD` / arrows: thrust, reverse and turn
 - Right trigger or `Space`: ascend
 - Left trigger or `Shift`/`Ctrl`: descend
 - Start/Plus or `Esc`: pause
 - `R`: reset during development
 
 Controller mappings can vary by browser and controller mode, so the game
-includes a controller setup screen with live input feedback.
+includes a controller setup screen with live input feedback. Raw mappings are readout-only.
 
 ## Verify
 

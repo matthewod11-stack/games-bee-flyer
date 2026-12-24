@@ -4,6 +4,14 @@ Newest session first.
 
 ---
 
+## Dec 24, 2026 | Homebase SN30 Pro
+
+Codex verified First Light from a638995. The standard D-pad now works alongside the left stick. B still confirms, A goes back and Start pauses. After focus loss or disconnect, release controls to prevent unintended movement. Raw input is visible for diagnosis only.
+
+All 165 unit tests, type checking, 16 asset entries, the build and five browser tests each in development and production passed. Simulated standard input scored 100 in 3.48 seconds in production. R2 climbed until the HUD indicated pollen below, L2 returned to the poppy, then Start, D-pad down and B restarted at zero. A separate Chrome run on port 5173 used A to leave setup and D-pad up to reach 100. The bundle size warning remains.
+
+Matt's next check is physical play on Homebase. Verify the printed buttons, both triggers and how the hover feels when releasing the stick.
+
 ## Dec 24, 2026 | First Light
 
 First Light is now the default course in development and production. The regular build includes the approved garden export and baked light. The old course remains a physics test fixture. This change supersedes the earlier split between a local build and a public build. Keep authoring files and personal reference material out of Git.

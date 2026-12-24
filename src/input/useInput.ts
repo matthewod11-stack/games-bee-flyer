@@ -150,7 +150,15 @@ export function useInput(): InputSnapshot {
         pressed: false,
       })
     }
+    let focused = true
+    let waitForNeutral = false
+    const onFocus = () => {
+      focused = true
+    }
     const onBlur = () => {
+      focused = false
+      waitForNeutral = true
+      gamepadActionsRef.current = createEmptyActions()
       keyboardStateRef.current = createKeyboardState()
       queuedKeyboardCommandsRef.current = commandStateFromActions(createEmptyActions())
       publishActions()
@@ -158,6 +166,7 @@ export function useInput(): InputSnapshot {
 
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('keyup', onKeyUp)
+    window.addEventListener('focus', onFocus)
     window.addEventListener('blur', onBlur)
 
     let frameId = 0
@@ -168,7 +177,16 @@ export function useInput(): InputSnapshot {
           : undefined
       const gamepad = pollFirstGamepad(getGamepads)
 
-      gamepadActionsRef.current = gamepad.actions
+      const { actions, status } = gamepad
+      const prior = controllerRef.current
+      if (prior.connected && (!status.connected || prior.index !== status.index || prior.id !== status.id)) {
+        waitForNeutral = true
+      }
+      if (focused && waitForNeutral && status.mapping === 'standard') {
+        const { move, ...buttons } = actions
+        waitForNeutral = Boolean(move.x || move.y || Object.values(buttons).some(Boolean))
+      }
+      gamepadActionsRef.current = focused && !waitForNeutral ? actions : createEmptyActions()
       publishActions()
 
       if (!sameStatus(controllerRef.current, gamepad.status)) {
@@ -184,6 +202,7 @@ export function useInput(): InputSnapshot {
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('keyup', onKeyUp)
+      window.removeEventListener('focus', onFocus)
       window.removeEventListener('blur', onBlur)
       window.cancelAnimationFrame(frameId)
     }

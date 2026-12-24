@@ -53,11 +53,15 @@ function normalizeStatusValue(value: number): number {
   return Math.round(clamped * STATUS_PRECISION) / STATUS_PRECISION
 }
 
-export function mapStandardGamepad(gamepad: Gamepad): GamepadMappingResult {
+function standardActions(gamepad: Gamepad): InputActions {
   const actions = createEmptyActions()
+  if (gamepad.mapping !== 'standard') return actions
+
+  const horizontal = Number(buttonPressed(gamepad, 15)) - Number(buttonPressed(gamepad, 14))
+  const vertical = Number(buttonPressed(gamepad, 12)) - Number(buttonPressed(gamepad, 13))
   actions.move = {
-    x: applyDeadzone(gamepad.axes[0] ?? 0),
-    y: applyDeadzone(-(gamepad.axes[1] ?? 0)),
+    x: horizontal || applyDeadzone(gamepad.axes[0] ?? 0),
+    y: vertical || applyDeadzone(-(gamepad.axes[1] ?? 0)),
   }
   actions.ascend = buttonPressed(gamepad, 7)
   actions.descend = buttonPressed(gamepad, 6)
@@ -65,8 +69,12 @@ export function mapStandardGamepad(gamepad: Gamepad): GamepadMappingResult {
   actions.confirm = buttonPressed(gamepad, 0)
   actions.back = buttonPressed(gamepad, 1)
 
+  return actions
+}
+
+export function mapStandardGamepad(gamepad: Gamepad): GamepadMappingResult {
   return {
-    actions,
+    actions: standardActions(gamepad),
     status: {
       connected: gamepad.connected,
       id: gamepad.id,
@@ -80,8 +88,9 @@ export function mapStandardGamepad(gamepad: Gamepad): GamepadMappingResult {
 
 export function pollFirstGamepad(getGamepads?: () => readonly (Gamepad | null)[]): GamepadMappingResult {
   const gamepads = getGamepads?.() ?? []
-  const gamepad = Array.from(gamepads).find((candidate): candidate is Gamepad => Boolean(candidate?.connected))
+  const connected = Array.from(gamepads).filter((candidate): candidate is Gamepad => Boolean(candidate?.connected))
 
+  const gamepad = connected.find((pad) => pad.mapping === 'standard') ?? connected[0]
   if (!gamepad) {
     return {
       actions: createEmptyActions(),

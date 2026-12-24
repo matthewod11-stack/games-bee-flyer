@@ -32,7 +32,11 @@ export function ControllerSetup({ controller, onBack }: ControllerSetupProps) {
     >
       <h1 id="controller-setup-title">Controller Setup</h1>
       <p className="controller-status" role="status" aria-live="polite">
-        {controller.connected ? 'Controller detected' : 'No controller detected'}
+        {!controller.connected
+          ? 'No controller detected'
+          : controller.mapping === 'standard'
+            ? 'Controller detected'
+            : 'Raw input only. Use the keyboard or reconnect in a standard mode.'}
       </p>
 
       <dl className="controller-readout" aria-label="Controller readout">
@@ -58,7 +62,7 @@ export function ControllerSetup({ controller, onBack }: ControllerSetupProps) {
         <h2>8BitDo SN30 Pro setup</h2>
         <p>
           Use the official Apple/macOS pairing mode for your macOS version, pair it in Bluetooth settings, then press
-          any face button so the browser can detect it. Use the left stick to thrust and turn, right trigger to lift,
+          any face button so the browser can detect it. Use the D-pad or left stick to thrust and turn, right trigger to lift,
           left trigger to descend, release both triggers to hover, Start for pause, the bottom face button to confirm,
           and the right face button to go back on a standard mapping.
         </p>

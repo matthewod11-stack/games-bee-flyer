@@ -118,14 +118,27 @@ for (const control of ['keyboard', 'simulated standard gamepad']) {
     console.log(control, 'pickup ms', pickup, 'first score ms', Date.now() - start)
     await expect(page.getByText('California poppy pollinated!')).toBeVisible()
     await expect(page.getByText('Pollen 0/5')).toBeVisible()
-    if (pad) await button(9, true)
-    else await page.keyboard.press('Escape')
+    if (pad) {
+      await test.info().attach('first-delivery', { body: await page.screenshot(), contentType: 'image/png' })
+      // Climb until the next pollen is below us, then descend back through the poppy.
+      await button(7, true)
+      await expect(page.locator('.delivery-prompt')).toHaveText(/^Dive · Pollen/)
+      await button(7, false)
+      await button(6, true)
+      await page.waitForFunction(
+        () => document.querySelector('.delivery-prompt')?.textContent === 'California poppy pollinated!',
+        undefined,
+        { timeout: 10000 },
+      )
+      await button(6, false)
+      await button(9, true)
+    } else await page.keyboard.press('Escape')
     await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible()
     if (pad) {
       await button(9, false)
-      await move(1)
+      await button(13, true)
       await expect(page.getByRole('button', { name: 'Restart' })).toBeFocused()
-      await move(0)
+      await button(13, false)
       await button(0, true)
     } else await page.getByRole('button', { name: 'Restart' }).click()
     await expect(page.getByText('Score 0')).toBeVisible()
