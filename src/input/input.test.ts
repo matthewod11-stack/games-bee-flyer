@@ -198,6 +198,46 @@ describe('input mapping', () => {
     button.remove()
   })
 
+  it.each([[12, 0, 1], [13, 0, -1], [14, -1, 0], [15, 1, 0]])(
+    'flies and navigates with D-pad button %i', (index, x, y) => {
+      const pad = standardGamepad()
+      Object.assign(pad.buttons[index], { pressed: true })
+      expect(mapStandardGamepad(pad).actions.move).toEqual({ x, y })
+    },
+  )
+
+  it('displays raw readings without interpreting them as standard controls', () => {
+    const pad = standardGamepad({ mapping: '', axes: [1, -1] })
+    Object.assign(pad.buttons[0], { pressed: true, value: 1 })
+    const { actions, status } = mapStandardGamepad(pad)
+    expect(status.buttons[0]).toBe(1)
+    expect(actions.confirm).toBe(false)
+    expect(actions.move).toEqual({ x: 0, y: 0 })
+  })
+
+  it.each(['blur', 'disconnect'])('requires neutral after %s', (reason) => {
+    const frames = setupAnimationFrame()
+    const pad = standardGamepad({ axes: [0, -1] })
+    setGetGamepads(() => [pad])
+    const { result } = renderHook(() => useInput())
+    const poll = () => act(() => frames.flushOne())
+    poll()
+    expect(result.current.actionsRef.current.move.y).toBe(1)
+    if (reason === 'blur') window.dispatchEvent(new Event('blur'))
+    else setGetGamepads(() => [])
+    poll()
+    expect(result.current.actionsRef.current.move.y).toBe(0)
+    window.dispatchEvent(new Event('focus'))
+    setGetGamepads(() => [pad])
+    poll()
+    expect(result.current.actionsRef.current.move.y).toBe(0)
+    Object.assign(pad.axes, { 1: 0 })
+    poll()
+    Object.assign(pad.axes, { 1: -1 })
+    poll()
+    expect(result.current.actionsRef.current.move.y).toBe(1)
+  })
+
   it('maps a standard gamepad to flight actions', () => {
     const gamepad = standardGamepad({
       id: '8BitDo SN30 Pro',
