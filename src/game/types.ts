@@ -27,6 +27,7 @@ export type BeeState = {
   heading: number
   turnRate: number
   assistedHover: boolean
+  clearedBoard?: boolean
   carriedPollen: number
   capacity: number
   collisionCooldown: number
@@ -63,6 +64,7 @@ export type Obstacle = {
 }
 
 export type BackyardLevel = {
+  flight?: import('./metricFlight').Launch
   bounds: {
     min: Vec3
     max: Vec3

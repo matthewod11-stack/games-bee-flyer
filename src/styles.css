@@ -120,53 +120,51 @@ a {
   position: absolute;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  width: clamp(4.75rem, 15vw, 7rem);
-  aspect-ratio: 1;
+  width: clamp(6rem, 16vw, 8.75rem);
+  aspect-ratio: 28 / 22;
   border: 1px solid rgba(248, 242, 220, 0.22);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, rgba(244, 200, 74, 0.18), transparent 58%),
-    rgba(17, 23, 18, 0.76);
+  border-radius: 12px;
+  background: rgba(17, 23, 18, 0.78);
   box-shadow: 0 0.75rem 1.5rem var(--ui-shadow);
 }
 
-.pollen-sense::after {
+.sense-bee {
   position: absolute;
-  inset: 48%;
-  border-radius: 50%;
-  background: var(--ui-gold);
-  box-shadow: 0 0 0 0.32rem rgba(244, 200, 74, 0.18);
-  content: '';
+  width: 0.85rem;
+  height: 1rem;
+  background: white;
+  clip-path: polygon(50% 0, 100% 100%, 50% 77%, 0 100%);
 }
 
 .sense-dot {
   position: absolute;
-  width: 0.55rem;
+  width: 0.75rem;
   aspect-ratio: 1;
   border-radius: 50%;
+  border: 2px solid var(--ui-gold);
   transform: translate(-50%, -50%);
-  background: #ff8668;
 }
 
-.sense-tier-1 {
-  background: #ff8668;
+.sense-tier-2 { border-color: #cdb7ff; }
+.sense-tier-3 { border-color: var(--ui-ink); }
+
+.sense-pollen {
+  width: 0.38rem;
+  border: none;
+  background: var(--ui-gold);
 }
 
-.sense-tier-2 {
-  width: 0.68rem;
-  background: #ffcf5b;
-}
-
-.sense-tier-3 {
-  width: 0.82rem;
-  background: #cdb7ff;
+.flight-controls strong {
+  display: inline-block;
+  color: var(--ui-gold);
 }
 
 .delivery-prompt {
   position: absolute;
   left: 50%;
   bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1.5rem));
-  max-width: min(28rem, calc(100vw - 2rem));
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 20rem));
   border: 1px solid rgba(244, 200, 74, 0.5);
   border-radius: 999px;
   padding: 0.6rem 0.9rem;
@@ -314,7 +312,8 @@ a {
   font-weight: 800;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 700px) {
+  .delivery-prompt { max-width: calc(100vw - 2rem); }
   .delivery-prompt {
     bottom: max(6.75rem, calc(env(safe-area-inset-bottom) + 6.75rem));
   }
@@ -336,5 +335,95 @@ a {
 @media (prefers-reduced-motion: reduce) {
   button {
     transition: none;
+  }
+}
+
+/* Leave the first pollen and the flight path visible beside the controls. */
+.menu-panel.start-panel {
+  width: min(23rem, 100%);
+  background: rgba(17, 27, 19, 0.94);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.start-panel h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 6.5vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.start-panel p {
+  color: var(--ui-ink);
+}
+
+.start-panel .flight-controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin-block: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ui-muted);
+}
+
+.start-panel .menu-actions {
+  grid-template-columns: 1.6fr 1fr;
+}
+
+.start-panel button {
+  cursor: pointer;
+  font-size: 0.88rem;
+  padding-inline: 0.4rem;
+}
+
+.start-panel button:first-child {
+  grid-column: 1 / -1;
+  background: var(--ui-gold);
+  color: #1c1917;
+  font-size: 1.1rem;
+}
+
+.start-panel button:first-child:hover {
+  background: #ffdc79;
+}
+
+@media (min-width: 920px) {
+  .menu-layer:has(.start-panel) {
+    justify-items: start;
+    padding-left: 5vw;
+    background: transparent;
+  }
+}
+
+/* Let Vite rebase the public image relative to the emitted stylesheet. */
+.first-light .menu-layer:has(.start-panel) {
+  background: linear-gradient(90deg,rgba(16,24,17,.94),rgba(16,24,17,.64) 26%,transparent 60%),
+    url('/assets/first-light/morning.jpg') 22% 47% / cover no-repeat;
+}
+.first-light .start-panel {
+  background: transparent;
+  padding: .8rem;
+  border: 0;
+  box-shadow: none;
+}
+.first-light .start-panel h1 { font-size: clamp(3.25rem,6.2vw,5.6rem); }
+.first-light .start-panel button {border-radius: 2rem;}
+.first-light .start-panel button:first-child {color: #251709; background: #ffce49;}
+.first-light .start-panel button:not(:first-child) {background:rgba(17,23,18,.68);}
+.first-light .start-panel button:hover {color: #211812; background:#fff2cb;}
+.first-light .hud-chip, .first-light .delivery-prompt {
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(19,24,16,.75);
+  border-radius: 2rem;
+  font-size: .92rem;
+}
+.first-light .pollen-sense {width: 6.2rem; aspect-ratio:1; border-radius:50%;background:rgba(19,24,16,.65);}
+.first-light .sense-dot {width:.48rem; border-width:1px;}
+.first-light .sense-pollen {width:.27rem;}
+.first-light .sense-bee {width:.6rem;height:.75rem;}
+@media(max-width:919px) {
+  .first-light .menu-layer:has(.start-panel) {
+    background:linear-gradient(0deg,rgba(16,24,17,.98) 8%,rgba(16,24,17,1) 33%,rgba(16,24,17,.82) 43%,rgba(16,24,17,.12) 87%),url('/assets/first-light/morning.jpg') 48% 0 / auto 67% no-repeat,#101811;
+    align-items:end;
   }
 }

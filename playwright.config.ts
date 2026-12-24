@@ -9,6 +9,9 @@ export default defineConfig({
   },
   use: {
     baseURL: 'http://127.0.0.1:4173',
+    // On MattBook the headless shell falls back to software WebGL.
+    // Full Chromium uses Metal for the same flight checks and timeouts.
+    channel: process.platform === 'darwin' ? 'chromium' : undefined,
     trace: 'on-first-retry',
   },
   projects: [

@@ -130,3 +130,20 @@ describe('HUD and menus', () => {
     expect(volume).toHaveValue('0.8')
   })
 })
+
+it('centers the radar on the bee and removes collected pollen', () => {
+  const state = createInitialGameState()
+  const { rerender, container } = render(<Hud state={state} />)
+  const bee = within(container).getByLabelText('Your bee')
+  const poppy = within(container).getByLabelText('California poppy signal')
+  const start = poppy.style.left
+  expect(within(container).getAllByLabelText('Pollen')).toHaveLength(5)
+  state.bee.position.x += 3
+  state.level.pollen[0].collected = true
+  state.bee.carriedPollen = 1
+  rerender(<Hud state={state} />)
+  expect(bee.style.left).toBe('50%')
+  expect(poppy.style.left).not.toBe(start)
+  expect(within(container).getAllByLabelText('Pollen')).toHaveLength(4)
+  expect(within(container).getByText(/poppy ·/i)).toBeInTheDocument()
+})

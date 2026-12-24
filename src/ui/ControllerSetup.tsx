@@ -57,9 +57,10 @@ export function ControllerSetup({ controller, onBack }: ControllerSetupProps) {
       <div className="controller-guide">
         <h2>8BitDo SN30 Pro setup</h2>
         <p>
-          Use the official Apple/macOS pairing mode for your macOS version, pair it in Bluetooth settings, then press any
-          face button so the browser can detect it. Use the left stick to thrust and turn, right trigger to lift, left
-          trigger to descend, release both triggers to hover, Start for pause, A to confirm, and B to go back.
+          Use the official Apple/macOS pairing mode for your macOS version, pair it in Bluetooth settings, then press
+          any face button so the browser can detect it. Use the left stick to thrust and turn, right trigger to lift,
+          left trigger to descend, release both triggers to hover, Start for pause, the bottom face button to confirm,
+          and the right face button to go back on a standard mapping.
         </p>
         <a href="https://manual.8bitdo.com/sn30pro/sn30pro_bluetooth_apple.html" target="_blank" rel="noreferrer">
           Open official Apple/macOS pairing guide

@@ -26,7 +26,7 @@ export const YARD_ASSET_SOURCE_ID = 'bee-flyer-procedural-yard-v1'
 export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   'flower-california-poppy-v1': {
     key: 'flower-california-poppy-v1',
-    path: '/assets/yard/generated/flower-california-poppy-v1.glb',
+    path: './assets/yard/generated/flower-california-poppy-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'flower',
     maxBytes: 80_000,
@@ -34,7 +34,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'flower-hummingbird-sage-v1': {
     key: 'flower-hummingbird-sage-v1',
-    path: '/assets/yard/generated/flower-hummingbird-sage-v1.glb',
+    path: './assets/yard/generated/flower-hummingbird-sage-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'flower',
     maxBytes: 80_000,
@@ -42,7 +42,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'flower-california-buckwheat-v1': {
     key: 'flower-california-buckwheat-v1',
-    path: '/assets/yard/generated/flower-california-buckwheat-v1.glb',
+    path: './assets/yard/generated/flower-california-buckwheat-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'flower',
     maxBytes: 90_000,
@@ -50,7 +50,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'flower-silver-bush-lupine-v1': {
     key: 'flower-silver-bush-lupine-v1',
-    path: '/assets/yard/generated/flower-silver-bush-lupine-v1.glb',
+    path: './assets/yard/generated/flower-silver-bush-lupine-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'flower',
     maxBytes: 90_000,
@@ -58,7 +58,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'garden-shrub-v1': {
     key: 'garden-shrub-v1',
-    path: '/assets/yard/generated/garden-shrub-v1.glb',
+    path: './assets/yard/generated/garden-shrub-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'plant',
     maxBytes: 90_000,
@@ -66,7 +66,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'terracotta-pot-v1': {
     key: 'terracotta-pot-v1',
-    path: '/assets/yard/generated/terracotta-pot-v1.glb',
+    path: './assets/yard/generated/terracotta-pot-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'plant',
     maxBytes: 80_000,
@@ -74,7 +74,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'patio-chair-v1': {
     key: 'patio-chair-v1',
-    path: '/assets/yard/generated/patio-chair-v1.glb',
+    path: './assets/yard/generated/patio-chair-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'prop',
     maxBytes: 70_000,
@@ -82,7 +82,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'deck-rail-v1': {
     key: 'deck-rail-v1',
-    path: '/assets/yard/generated/deck-rail-v1.glb',
+    path: './assets/yard/generated/deck-rail-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'structure',
     maxBytes: 60_000,
@@ -90,7 +90,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'pergola-accent-v1': {
     key: 'pergola-accent-v1',
-    path: '/assets/yard/generated/pergola-accent-v1.glb',
+    path: './assets/yard/generated/pergola-accent-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'structure',
     maxBytes: 70_000,
@@ -98,7 +98,7 @@ export const yardAssetManifest: Record<YardAssetKey, YardAssetDefinition> = {
   },
   'pool-coping-v1': {
     key: 'pool-coping-v1',
-    path: '/assets/yard/generated/pool-coping-v1.glb',
+    path: './assets/yard/generated/pool-coping-v1.glb',
     sourceId: YARD_ASSET_SOURCE_ID,
     category: 'structure',
     maxBytes: 70_000,

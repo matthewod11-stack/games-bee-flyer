@@ -1,0 +1,10 @@
+# Garden assets
+
+The [register](bee-flyer-asset-source-register.json) identifies the creators, source pages, permissions and shipped derivatives. The nine additions in `public/assets/garden` use [Poly Haven’s CC0 license](https://polyhaven.com/license). They are general scenery. No private images or video went into these files.
+
+- **Plants.** Use the 1K glTF and the separate diffuse and alpha files. A JPEG diffuse image alone loses the gaps between leaves. Combine them as RGBA, resample to 768 square and encode WebP at quality 88. Keep one zero-based mesh per file. Shrub 02 and Shrub 03 use mesh 1, Fern 02 uses mesh 0 and Flower Ursinia uses mesh 2. Keep indexed positions, normals and UVs. Remove the display grid offsets. Each GLB must contain a single mesh at its root with double-sided alpha cutout at 0.45, metallic 0, roughness 0.83 and embedded EXT_texture_webp. Garden.tsx instances them from a fixed seed.
+- **Trees.** The original Small Tree 02 has about two million triangles. Blender 4.5.3 rendered the diffuse materials against transparency in Cycles with three samples, one bounce and a 5.5-unit orthographic camera at (0, -12, 2.22) looking along +Y. Use the result beyond the fence only. The repeated flat silhouettes are visible at height.
+- **Atmosphere.** The Garden Nook panorama supplies the distant view and reflected light. Blender converted the 2K HDR with AgX Medium High Contrast and +0.5 EV. Keep a local copy in the build. The pool uses a procedural ripple shader and the same panorama, so nearby objects do not produce accurate reflections.
+- **Player and targets.** Keep the player’s node names stable. Rebuild the bee and poppy from the project’s own scripts with `npm run assets:bee` and `npm run assets:yard`. Refresh the register sizes after a change. Verify with `npm run assets:validate`, `npm test` and a fresh Chrome flight.
+
+The starter GLBs still include a few unused fallback props. The new planting replaces the blockout shrubs. The cover stays in the separate [Arcade handoff](../../HANDOFF.md).

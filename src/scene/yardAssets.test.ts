@@ -50,7 +50,7 @@ describe('yard asset manifest', () => {
     expect(source?.reviewStatus).toBe('approved-runtime')
     expect(source?.runtimePaths.sort()).toEqual(
       Object.values(yardAssetManifest)
-        .map((asset) => asset.path.replace(/^\//, 'public/'))
+        .map((asset) => join('public', asset.path))
         .sort(),
     )
   })

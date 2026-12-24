@@ -48,7 +48,3 @@ export function YardAssetModel({
     </group>
   )
 }
-
-for (const asset of Object.values(yardAssetManifest)) {
-  useGLTF.preload(asset.path)
-}

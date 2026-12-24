@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { BeeState } from '../game/types'
-import { BEE_CHARACTER_PARTS, getBeeBodyPose, getBeeWingPose } from './beeCharacter'
+import { BEE_CHARACTER_PARTS, getBeeEyeOpenness, getBeeBodyPose, getBeeWingPose } from './beeCharacter'
 
 function bee(overrides: Partial<BeeState> = {}): BeeState {
   return {
@@ -67,4 +67,26 @@ describe('bee character', () => {
     expect(pose.bank).toBe(0)
     expect(pose.pitch).toBe(0)
   })
+})
+
+it('raises the abdomen in forward flight and banks less for a stationary pivot', () => {
+  const pivot = getBeeBodyPose(bee({ turnRate: 1.4 }), false)
+  const flying = getBeeBodyPose(bee({ turnRate: 1.4, velocity: { x: 0, y: 0, z: -7 } }), false)
+  expect(flying.abdomenPitch).toBeGreaterThan(pivot.abdomenPitch)
+  expect(Math.abs(flying.bank)).toBeGreaterThan(Math.abs(pivot.bank))
+})
+
+it('freezes all wing axes and keeps the legs and abdomen still in reduced motion', () => {
+  expect(getBeeWingPose(0, true)).toEqual(getBeeWingPose(0.7, true))
+  expect(getBeeBodyPose(bee(), true)).toEqual(
+    getBeeBodyPose(bee({ turnRate: 2, velocity: { x: 0, y: 3, z: -8 } }), true),
+  )
+})
+
+it('blinks briefly in the portrait and keeps eyes open in flight or reduced motion', () => {
+  expect(getBeeEyeOpenness(0, true, false)).toBe(1)
+  expect(getBeeEyeOpenness(3, true, false)).toBeLessThan(0.1)
+  expect(getBeeEyeOpenness(3.2, true, false)).toBe(1)
+  expect(getBeeEyeOpenness(3, true, true)).toBe(1)
+  expect(getBeeEyeOpenness(3, false, false)).toBe(1)
 })

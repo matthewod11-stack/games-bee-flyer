@@ -20,9 +20,9 @@ describe('yard visual layout', () => {
     expect(placementsWithinBounds(backyardLevel)).toBe(true)
   })
 
-  it('covers garden, pot, structure, and patio-prop roles', () => {
+  it('covers pot, structure, and patio-prop roles', () => {
     expect(new Set(yardDressingPlacements.map((placement) => placement.role))).toEqual(
-      new Set(['garden-bed', 'potted-plant', 'structure', 'patio-prop']),
+      new Set(['potted-plant', 'structure', 'patio-prop']),
     )
   })
 })

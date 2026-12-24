@@ -230,6 +230,17 @@ describe('App menu flow', () => {
     expect(inputMock.gameCanvasProps?.cameraSensitivity).toBe(1)
   })
 
+  it('does not let a delayed flight frame dismiss the pause menu', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    inputMock.snapshot.actionsRef.current = { ...emptyActions(), pause: true }
+    runNextFrame()
+    act(() => {
+      inputMock.gameCanvasProps?.onStateChange({ ...createInitialGameState(), flow: 'playing' })
+    })
+    expect(screen.getByRole('heading', { name: 'Paused' })).toBeInTheDocument()
+  })
+
   it('uses input pause pulses to pause and resume play', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'Start' }))

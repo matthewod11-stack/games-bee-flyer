@@ -1,4 +1,4 @@
-export const BEE_GLTF_PATH = '/assets/bee/player-bee-v2.glb'
+export const BEE_GLTF_PATH = './assets/bee/player-bee-v2.glb'
 
 export const BEE_GLTF_EXPECTED_NODES = [
   'Bee_Player_Root',

@@ -1,8 +1,11 @@
-import { Environment, Sky } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
-import { Suspense, useRef, type MutableRefObject } from 'react'
-import { updateGame } from '../game/simulation'
+import { EquirectangularReflectionMapping, SRGBColorSpace } from 'three'
+import { Environment, useTexture } from '@react-three/drei'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useRef, type MutableRefObject } from 'react'
+import { advanceFlight } from '../game/simulation'
 import type { GameState, InputActions } from '../game/types'
+import { MacroLens } from './MacroLens'
+import { FirstLight } from './FirstLight'
 import { BackyardBlockout } from './BackyardBlockout'
 import { Bee } from './Bee'
 import { CameraRig } from './CameraRig'
@@ -32,7 +35,7 @@ function shouldPublishState(next: GameState, lastPublished: GameState, elapsedTi
     return true
   }
 
-  return next.level !== lastPublished.level && elapsedTime - lastPublishTime >= HUD_PUBLISH_INTERVAL
+  return elapsedTime < lastPublishTime || elapsedTime - lastPublishTime >= HUD_PUBLISH_INTERVAL
 }
 
 export function GameScene({
@@ -43,6 +46,12 @@ export function GameScene({
   reducedMotion,
   debug,
 }: GameSceneProps) {
+  const wide = useThree(({ size }) => size.width >= 920 && size.width / size.height >= 1.35)
+  const metric = !!state.level.flight
+  const portrait = !metric && wide && state.flow === 'start'
+  const sky = useTexture('./assets/garden/garden_nook.webp')
+  sky.mapping = EquirectangularReflectionMapping
+  sky.colorSpace = SRGBColorSpace
   const stateRef = useRef(state)
   const lastPublishedRef = useRef(state)
   const lastPublishTimeRef = useRef(0)
@@ -53,7 +62,9 @@ export function GameScene({
   }
 
   useFrame(({ clock }, delta) => {
-    const next = updateGame(stateRef.current, { dt: delta, actions: actionsRef.current })
+    // App consumes pause once, even when the renderer is idle in a menu.
+    if (actionsRef.current.pause) return
+    const next = advanceFlight(stateRef.current, { dt: delta, actions: actionsRef.current })
     if (next !== stateRef.current) {
       stateRef.current = next
 
@@ -67,20 +78,48 @@ export function GameScene({
 
   return (
     <>
-      <color attach="background" args={['#cfe4ec']} />
-      <fog attach="fog" args={['#cfe4ec', 24, 54]} />
-      <Sky sunPosition={[4, 9, 3]} turbidity={4.2} rayleigh={1.9} />
-      <hemisphereLight color="#f7f2d6" groundColor="#6f5a43" intensity={0.55} />
-      <ambientLight intensity={0.34} />
-      <directionalLight castShadow position={[6, 11, 4]} intensity={2.85} shadow-mapSize={[2048, 2048]} />
-      <Suspense fallback={null}>
-        <Environment preset="park" />
-      </Suspense>
-      <BackyardBlockout level={state.level} />
-      <YardDressing level={state.level} />
-      <Collectibles level={state.level} />
-      <Bee stateRef={stateRef} reducedMotion={reducedMotion} />
-      <CameraRig stateRef={stateRef} cameraSensitivity={cameraSensitivity} reducedMotion={reducedMotion} />
+      <fog attach="fog" args={['#f7edcf', metric ? 13 : 18, metric ? 52 : 60]} />
+      <Environment
+        map={sky}
+        background
+        backgroundBlurriness={metric ? 0.015 : portrait ? 0.113 : 0.04}
+        environmentIntensity={portrait ? 0.86 : 0.45}
+        backgroundRotation={[0, portrait ? 2.23 : 0, 0]}
+      />
+      {metric ? (
+        <FirstLight level={state.level} reduced={reducedMotion || state.flow !== 'playing'} />
+      ) : (
+        <>
+          <hemisphereLight color="#f7f2d6" groundColor="#6f5a43" intensity={1.35} />
+          {portrait && <directionalLight position={[3, 3, 1.1]} intensity={4.5} color="#fff2d4" />}
+          <ambientLight intensity={0.34} />
+          <directionalLight
+            castShadow
+            color="#fff0cc"
+            position={[-14, 16, -6]}
+            intensity={3.2}
+            shadow-mapSize={[2048, 2048]}
+            shadow-camera-left={-20}
+            shadow-camera-right={20}
+            shadow-camera-top={20}
+            shadow-camera-bottom={-20}
+            shadow-normalBias={0.025}
+          />
+          <group visible={!portrait}>
+            <BackyardBlockout level={state.level} reducedMotion={reducedMotion} />
+            <YardDressing />
+            <Collectibles level={state.level} />
+          </group>
+        </>
+      )}
+      <Bee portrait={portrait} stateRef={stateRef} reducedMotion={reducedMotion} />
+      <CameraRig
+        portrait={portrait}
+        stateRef={stateRef}
+        cameraSensitivity={cameraSensitivity}
+        reducedMotion={reducedMotion}
+      />
+      {metric && !reducedMotion && <MacroLens stateRef={stateRef} />}
       {debug ? <DebugScene state={state} /> : null}
     </>
   )

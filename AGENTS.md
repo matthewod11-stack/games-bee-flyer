@@ -2,8 +2,8 @@
 
 ## Product Intent
 
-Bee Flyer is intended to become a lifelike bee and backyard simulator based on
-the user's in-laws' actual backyard. The target experience should make the
+Bee Flyer is intended to become a lifelike bee and backyard simulator set in
+a detailed garden. The target experience should make the
 player feel embodied at bee scale in a recognizable, ecologically alive place.
 
 The current repository is an arcade-style browser prototype with useful flight,

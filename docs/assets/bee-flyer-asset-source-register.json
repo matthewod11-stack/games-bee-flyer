@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "Bee Flyer",
-  "updated": "2026-07-14",
+  "updated": "2026-12-24",
   "sources": [
     {
       "id": "bee-flyer-procedural-yard-v1",
@@ -35,6 +35,33 @@
       ],
       "fileSizeBytes": null,
       "styleFit": "Fallback source for flowers, shrubs, potted plants, patio props, and structural accents when third-party assets are not selected or fail intake.",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "bee-flyer-player-v2",
+      "assetName": "Bee Flyer player bee",
+      "sourceUrl": "repo:scripts/generate-bee-glb.mjs",
+      "author": "Bee Flyer",
+      "vendor": "repo",
+      "licenseName": "Project-owned; no public license selected",
+      "licenseUrl": "repo:README.md#license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "Three.js procedural source",
+      "runtimeFormat": "GLB",
+      "runtimePaths": [
+        "public/assets/bee/player-bee-v2.glb"
+      ],
+      "optimizationSteps": [
+        "Generated with Three.js GLTFExporter",
+        "Packed with glTF Transform and Meshopt for the local Three.js decoder",
+        "Validated by src/scene/beeAsset.test.ts"
+      ],
+      "fileSizeBytes": 768244,
+      "styleFit": "Original stylized worker honeybee with an expressive face, vertex-colored fibers, paired forewings and hindwings, articulated abdomen and legs, and pollen loads.",
       "attributionText": "",
       "reviewStatus": "approved-runtime"
     },
@@ -121,6 +148,298 @@
       "styleFit": "High-realism reference and possible future hero potted plant; likely too heavy for this pass unless aggressively reduced.",
       "attributionText": "",
       "reviewStatus": "approved-source"
+    },
+    {
+      "id": "garden-tree_small_02",
+      "assetName": "Tree Small 02",
+      "sourceUrl": "https://polyhaven.com/a/tree_small_02",
+      "author": "Rico Cilliers",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K glTF",
+      "runtimeFormat": "WEBP",
+      "runtimePaths": [
+        "public/assets/garden/canopy.webp"
+      ],
+      "optimizationSteps": [
+        "Orthographic render in Blender 4.5.3 Cycles, transparent 1400px square, WebP quality 84"
+      ],
+      "fileSizeBytes": 185600,
+      "styleFit": "Distant canopy only",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-fern_02",
+      "assetName": "Fern 02",
+      "sourceUrl": "https://polyhaven.com/a/fern_02",
+      "author": "Rob Tuytel, Rico Cilliers",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K glTF and separate opacity map",
+      "runtimeFormat": "GLB",
+      "runtimePaths": [
+        "public/assets/garden/fern_02.glb"
+      ],
+      "optimizationSteps": [
+        "Select one variation and retain its indexed positions, normals and UVs",
+        "Merge color and opacity at 768px and pack as EXT_texture_webp",
+        "Instance the same geometry across beds"
+      ],
+      "fileSizeBytes": 141228,
+      "styleFit": "Foreground foliage and flower accents",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-flower_ursinia",
+      "assetName": "Flower Ursinia",
+      "sourceUrl": "https://polyhaven.com/a/flower_ursinia",
+      "author": "Jenelle van Heerden, Rico Cilliers",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K glTF and separate opacity map",
+      "runtimeFormat": "GLB",
+      "runtimePaths": [
+        "public/assets/garden/flower_ursinia.glb"
+      ],
+      "optimizationSteps": [
+        "Select one variation and retain its indexed positions, normals and UVs",
+        "Merge color and opacity at 768px and pack as EXT_texture_webp",
+        "Instance the same geometry across beds"
+      ],
+      "fileSizeBytes": 263048,
+      "styleFit": "Foreground foliage and flower accents",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-garden_nook",
+      "assetName": "Garden Nook",
+      "sourceUrl": "https://polyhaven.com/a/garden_nook",
+      "author": "Dimitrios Savva, Jarod Guest",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "2K Radiance HDR",
+      "runtimeFormat": "WEBP",
+      "runtimePaths": [
+        "public/assets/garden/garden_nook.webp"
+      ],
+      "optimizationSteps": [
+        "Blender AgX Medium High Contrast, +0.5 EV, WebP quality 90"
+      ],
+      "fileSizeBytes": 786978,
+      "styleFit": "Generic distant scenery, environment light and water reflections",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-grass_ground",
+      "assetName": "Grass Ground",
+      "sourceUrl": "https://polyhaven.com/a/grass_ground",
+      "author": "Charlotte Baglioni",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K diffuse JPEG",
+      "runtimeFormat": "WEBP",
+      "runtimePaths": [
+        "public/assets/garden/grass_ground.webp"
+      ],
+      "optimizationSteps": [
+        "Encode local repeating WebP at quality 82"
+      ],
+      "fileSizeBytes": 200682,
+      "styleFit": "Garden surface material",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-red_brick_floor",
+      "assetName": "Red Brick Floor",
+      "sourceUrl": "https://polyhaven.com/a/red_brick_floor",
+      "author": "Charlotte Baglioni",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K diffuse JPEG",
+      "runtimeFormat": "WEBP",
+      "runtimePaths": [
+        "public/assets/garden/red_brick_floor.webp"
+      ],
+      "optimizationSteps": [
+        "Encode local repeating WebP at quality 84"
+      ],
+      "fileSizeBytes": 56060,
+      "styleFit": "Garden surface material",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-shrub_02",
+      "assetName": "Shrub 02",
+      "sourceUrl": "https://polyhaven.com/a/shrub_02",
+      "author": "Rico Cilliers",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K glTF and separate opacity map",
+      "runtimeFormat": "GLB",
+      "runtimePaths": [
+        "public/assets/garden/shrub_02.glb"
+      ],
+      "optimizationSteps": [
+        "Select one variation and retain its indexed positions, normals and UVs",
+        "Merge color and opacity at 768px and pack as EXT_texture_webp",
+        "Instance the same geometry across beds"
+      ],
+      "fileSizeBytes": 218648,
+      "styleFit": "Foreground foliage and flower accents",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-shrub_03",
+      "assetName": "Shrub 03",
+      "sourceUrl": "https://polyhaven.com/a/shrub_03",
+      "author": "Rico Cilliers",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K glTF and separate opacity map",
+      "runtimeFormat": "GLB",
+      "runtimePaths": [
+        "public/assets/garden/shrub_03.glb"
+      ],
+      "optimizationSteps": [
+        "Select one variation and retain its indexed positions, normals and UVs",
+        "Merge color and opacity at 768px and pack as EXT_texture_webp",
+        "Instance the same geometry across beds"
+      ],
+      "fileSizeBytes": 137604,
+      "styleFit": "Foreground foliage and flower accents",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "garden-wood_planks",
+      "assetName": "Wood Planks",
+      "sourceUrl": "https://polyhaven.com/a/wood_planks",
+      "author": "Amal Kumar",
+      "vendor": "Poly Haven",
+      "licenseName": "Creative Commons CC0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": true,
+      "originalFormat": "1K diffuse JPEG",
+      "runtimeFormat": "WEBP",
+      "runtimePaths": [
+        "public/assets/garden/wood_planks.webp"
+      ],
+      "optimizationSteps": [
+        "Encode local repeating WebP at quality 82"
+      ],
+      "fileSizeBytes": 72504,
+      "styleFit": "Garden surface material",
+      "attributionText": "",
+      "reviewStatus": "approved-runtime"
+    },
+    {
+      "id": "first-light",
+      "assetName": "First Light garden, baked light and title",
+      "sourceUrl": "repo:docs/assets/first-light.md",
+      "author": "Bee Flyer and Poly Haven contributors",
+      "vendor": "Bee Flyer",
+      "licenseName": "Project artwork with CC0 materials",
+      "licenseUrl": "repo:docs/assets/first-light.md",
+      "commercialUse": true,
+      "attributionRequired": false,
+      "redistributionAllowed": true,
+      "rawSourceRedistributable": false,
+      "originalFormat": "Blender, HDR, glTF and textures",
+      "runtimeFormat": "Meshopt GLB and JPEG",
+      "runtimePaths": [
+        "public/assets/first-light/bark_brown_02.jpg",
+        "public/assets/first-light/brick_villa_floor.jpg",
+        "public/assets/first-light/garden.glb",
+        "public/assets/first-light/morning.jpg",
+        "public/assets/first-light/reflections.jpg",
+        "public/assets/first-light/rough_wood.jpg",
+        "public/assets/first-light/sunlight.jpg",
+        "public/assets/first-light/weathered_brown_planks.jpg"
+      ],
+      "optimizationSteps": [
+        "Batch repeated plants and compress with Meshopt, preserving distinct material names.",
+        "Bake diffuse light and vertex shading, resize surface maps and strip export metadata."
+      ],
+      "fileSizeBytes": 19127553,
+      "sha256": {
+        "bark_brown_02.jpg": "03a771fd43038257bffc2ebdd12e5599ebba8a30ffae2ed4774c05e4bbab4e45",
+        "brick_villa_floor.jpg": "7d42c50d06ad7d7e3f3098e9271abbdfb759de7e564f65d2d382bd74256591a3",
+        "garden.glb": "57a40418ccbc27d0688d4ade8fb0bd3af2e2008ef079a06b4ab4a011de2fb6b1",
+        "morning.jpg": "9b3a3305f4bb91cedfab95564636ffd7c68407fa474baf27c3fe0b337972d279",
+        "reflections.jpg": "982efe154e7d2f1cb8799c28d102ecd51f6158414d062a433e319dc87e47699c",
+        "rough_wood.jpg": "83932753be3f92a4567d3e45ec939513f3771b813fcbf1dac7efcd675a6f70ad",
+        "sunlight.jpg": "7304dbfcba2c68a72c013f8d387404bf9de711b77399ec0bb3ffa96f9858a00c",
+        "weathered_brown_planks.jpg": "acae32e339a06f2de9c7aadcf56ed652628f66718c7d7c6a64342d4019fb5c33"
+      },
+      "styleFit": "Macro flower geometry at bee scale with soft morning light.",
+      "attributionText": "Poly Haven contributors, CC0. Source pages listed below.",
+      "reviewStatus": "approved-runtime",
+      "materialSources": {
+        "garden_nook": "https://polyhaven.com/a/garden_nook",
+        "fern_02": "https://polyhaven.com/a/fern_02",
+        "shrub_02": "https://polyhaven.com/a/shrub_02",
+        "shrub_03": "https://polyhaven.com/a/shrub_03",
+        "flower_ursinia": "https://polyhaven.com/a/flower_ursinia",
+        "tree_small_02": "https://polyhaven.com/a/tree_small_02",
+        "weathered_brown_planks": "https://polyhaven.com/a/weathered_brown_planks",
+        "rough_wood": "https://polyhaven.com/a/rough_wood",
+        "bark_brown_02": "https://polyhaven.com/a/bark_brown_02",
+        "wood_chip_path": "https://polyhaven.com/a/wood_chip_path",
+        "brick_villa_floor": "https://polyhaven.com/a/brick_villa_floor",
+        "concrete_floor_worn_001": "https://polyhaven.com/a/concrete_floor_worn_001",
+        "wood_planks_grey": "https://polyhaven.com/a/wood_planks_grey"
+      },
+      "materialLicense": "https://polyhaven.com/license"
     }
   ]
 }

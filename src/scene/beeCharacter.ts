@@ -18,6 +18,7 @@ export type BeeCharacterPart = {
 }
 
 export type BeeWingPose = {
+  twist: number
   leftZ: number
   rightZ: number
   leftY: number
@@ -28,6 +29,8 @@ export type BeeBodyPose = {
   pitch: number
   yaw: number
   bank: number
+  abdomenPitch: number
+  tuck: number
 }
 
 export const BEE_CHARACTER_PARTS: BeeCharacterPart[] = [
@@ -54,41 +57,31 @@ export const BEE_CHARACTER_PARTS: BeeCharacterPart[] = [
 ]
 
 export function getBeeWingPose(elapsedTime: number, reducedMotion: boolean): BeeWingPose {
-  if (reducedMotion) {
-    return {
-      leftZ: -0.46,
-      rightZ: 0.46,
-      leftY: 0.16,
-      rightY: -0.16,
-    }
-  }
-
-  const primaryFlap = Math.sin(elapsedTime * 46) * 0.48
-  const secondaryFlutter = Math.sin(elapsedTime * 91) * 0.08
-  const liftTwist = Math.cos(elapsedTime * 37) * 0.08
-
-  return {
-    leftZ: -0.52 + primaryFlap + secondaryFlutter,
-    rightZ: 0.52 - primaryFlap - secondaryFlutter,
-    leftY: 0.18 + liftTwist,
-    rightY: -0.18 - liftTwist,
-  }
+  // Sample a slowed stroke for display. Real wingbeats alias at screen refresh rates.
+  const phase = elapsedTime * 67
+  const sweep = reducedMotion ? 0.4 : 0.28 + 0.72 * Math.sin(phase)
+  const lift = reducedMotion ? 0.46 : 0.32 + 0.32 * Math.cos(phase)
+  return { twist: reducedMotion ? 0 : 0.22 * Math.cos(phase), leftZ: -lift, rightZ: lift, leftY: -sweep, rightY: sweep }
 }
 
 export function getBeeBodyPose(bee: BeeState, reducedMotion: boolean): BeeBodyPose {
   const yaw = flightHeadingToBeeYaw(bee.heading)
+  if (reducedMotion) return { pitch: 0, yaw, bank: 0, abdomenPitch: 0, tuck: 0 }
 
-  if (reducedMotion) {
-    return { pitch: 0, yaw, bank: 0 }
-  }
-
-  const forwardSpeed = Math.hypot(bee.velocity.x, bee.velocity.z)
-  const pitchFromForward = -Math.min(0.22, forwardSpeed * 0.018)
-  const pitchFromVertical = -bee.velocity.y * 0.025
-
+  const forward = bee.velocity.x * Math.sin(bee.heading) - bee.velocity.z * Math.cos(bee.heading)
+  const tuck = Math.min(1, Math.max(0, forward / 7))
   return {
-    pitch: pitchFromForward + pitchFromVertical,
+    pitch: -0.15 + 0.19 * tuck - bee.velocity.y * 0.045,
     yaw,
-    bank: -bee.turnRate * 0.18,
+    bank: -bee.turnRate * (0.035 + 0.135 * tuck),
+    abdomenPitch: -0.23 + tuck * 0.27,
+    tuck,
   }
+}
+
+export function getBeeEyeOpenness(time: number, portrait: boolean, reducedMotion: boolean) {
+  if (!portrait || reducedMotion) return 1
+  const phase = Math.abs((time % 4.9) - 3)
+  if (phase >= 0.12) return 1
+  return 0.07 + 0.93 * Math.sin((phase / 0.12) * Math.PI * 0.5) ** 2
 }

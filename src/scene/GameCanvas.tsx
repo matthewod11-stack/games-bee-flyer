@@ -23,7 +23,14 @@ export function GameCanvas({
   return (
     <Canvas
       shadows
-      camera={{ position: [0, 4, 10], fov: 58, near: 0.1, far: 120 }}
+      frameloop={state.level.flight && state.flow !== 'playing' ? 'demand' : 'always'}
+      dpr={state.level.flight ? [1, 1.25] : [1, 1.5]}
+      camera={{
+        position: [0, 4, 10],
+        fov: state.level.flight ? 49 : 58,
+        near: state.level.flight ? 0.0006 : 0.1,
+        far: 120,
+      }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
     >
       <GameScene
